@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>ENLIGHT TERMINAL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/terminal.css" />
+  </head>
+  <body>
+    <div id="splash" class="splash">
+      <div class="splash-scanlines" aria-hidden="true"></div>
+      <div class="splash-inner">
+        <p class="splash-brand-top">ENLIGHT TERMINAL</p>
+        <button type="button" id="bootBtn" class="boot-btn">[ לחץ להפעלה ]</button>
+        <p class="splash-brand-bottom"># ENLIGHT TERMINAL</p>
+      </div>
+    </div>
+
+    <div id="mainTerm" class="main-term is-hidden" aria-hidden="true">
+      <div class="crt-scanlines" aria-hidden="true"></div>
+      <div class="term-frame">
+        <header class="term-head">
+          <h1 class="term-title"># ENLIGHT TERMINAL</h1>
+          <p class="term-status">סטטוס מערכת // יציב.</p>
+        </header>
+
+        <div id="output" class="output" aria-live="polite"></div>
+
+        <div id="spectroWrap" class="spectro-wrap"></div>
+
+        <div class="input-row">
+          <span class="prompt-label">&gt;</span>
+          <input
+            id="cmdline"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="הזן תשובה..."
+          />
+          <span class="cursor-block" aria-hidden="true">█</span>
+        </div>
+
+        <footer class="data-footer">
+          <span class="data-prefix">DATA //</span>
+          <span id="dataDots" class="data-dots">...</span>
+        </footer>
+      </div>
+    </div>
+
+    <div id="gameOverlay" class="game-overlay" aria-hidden="true">
+      <canvas id="gameCanvas" tabindex="0"></canvas>
+      <div class="game-hud-top">
+        <div class="hud-score"><span class="hud-label">S</span><span id="scoreHud" class="hud-value">0</span></div>
+        <div class="hud-combo" id="comboHud"></div>
+        <div class="hud-speed"><span class="hud-label">V</span><span id="speedHud" class="hud-value">1.0</span></div>
+      </div>
+      <button type="button" id="gameClose" class="game-close-btn">✕</button>
+      <div id="gameStatus" class="game-status"></div>
+      <button type="button" id="gameRetry" class="game-retry-btn">↻</button>
+      <div class="game-touch-hint" id="touchHint"></div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

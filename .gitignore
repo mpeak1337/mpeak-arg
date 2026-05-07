@@ -1,0 +1,39 @@
+# System files
+.DS_Store
+*.Zone.Identifier
+
+# Local files
+*.local.md
+
+# Config with secrets
+docs/js/config.js
+
+# Worker code (deployed separately)
+worker/
+
+# Tools and generators
+tools/
+
+# Media files
+*.mp3
+*.mp4
+*.wav
+*.wmv
+*.png
+!docs/**/*.png
+
+# Generated files
+fax_*
+spectro_*
+qr_*
+solved_*
+extracted_*
+decoded_*
+test_*
+
+# Python
+*.py
+__pycache__/
+
+# Node
+node_modules/
